@@ -65,7 +65,7 @@ The products below are a selected, representative set — not the full list of w
 
 ### 3.2 Question Management Bank
 **What it is:** A repository system for creating, storing, and managing exam/assessment question sets at scale, for academic use.
-- Rebuilt a synchronous processing route into an asynchronous, parallelized chunked pipeline to handle 10,000+ documents — cut processing time from 5 minutes to 15 seconds.
+- Cut a 10,000+ document import from 30+ minutes to 15 seconds in two steps: batching the writes brought it to about 5 minutes; then processing groups on worker threads, moving CPU-heavy encryption/decryption into database plugins, and building each batch in memory for a single bulk write brought it to about 15 seconds.
 - Implemented MongoDB database-level encryption so that direct database access does not expose readable data, independent of the application layer.
 
 ### 3.3 Attendance Control App

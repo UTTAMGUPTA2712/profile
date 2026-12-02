@@ -444,7 +444,7 @@
             font-size: 1.0625rem;
             line-height: 1.7;
             color: var(--muted);
-            margin-bottom: 2.25rem;
+            margin-bottom: 2rem;
         }
 
         .hero-intro strong { color: var(--text); font-weight: 600; }
@@ -510,13 +510,13 @@
             display: flex;
             flex-wrap: wrap;
             gap: 0.5rem 1.5rem;
-            margin-top: 2rem;
+            margin-top: 1.5rem;
             font-size: 0.9375rem;
-            color: var(--dim);
+            color: var(--muted);
         }
 
         .hero-links a {
-            color: var(--muted);
+            color: #e5e5e5;
             background: linear-gradient(var(--sky), var(--violet)) left bottom / 0 1px no-repeat;
             transition: background-size 0.3s, color 0.2s;
         }
@@ -530,7 +530,7 @@
         .flow { position: relative; }
         .flow svg { width: 100%; height: auto; display: block; overflow: visible; }
         .flow .node rect { fill: #0b0b0c; stroke: var(--line-strong); }
-        .flow .node text { fill: #e5e5e5; font: 500 13px var(--font); }
+        .flow .node text { fill: #f5f5f5; font: 500 14px var(--font); }
         .flow .node.hub rect { stroke: rgba(56, 189, 248, 0.55); fill: #07131b; }
         .flow .wire { fill: none; stroke: rgba(255, 255, 255, 0.12); stroke-width: 1.5; }
         .flow .pulse {
@@ -550,7 +550,7 @@
             22% { stroke-dashoffset: -100; opacity: 1; }
             23%, 100% { stroke-dashoffset: -100; opacity: 0; }
         }
-        .flow figcaption { margin-top: 1rem; font-size: 0.8125rem; color: var(--dim); max-width: 26rem; }
+        .flow figcaption { margin-top: 1rem; font-size: 0.9375rem; line-height: 1.6; color: var(--muted); max-width: 28rem; }
         @media (max-width: 999px) { .flow { max-width: 30rem; } }
 
         .ext { width: 0.8em; height: 0.8em; vertical-align: -0.05em; opacity: 0.7; }
@@ -577,11 +577,12 @@
             gap: 3rem;
         }
 
-        @media (min-width: 900px) { .about { grid-template-columns: 1fr 1.1fr; gap: 4rem; } }
+        @media (min-width: 900px) { .about { grid-template-columns: 1fr 1.25fr; gap: 3.5rem; align-items: center; } }
 
         .about-text p { color: var(--muted); margin-bottom: 1.1rem; max-width: 36rem; font-size: 1.0625rem; }
 
-        .skills { display: grid; gap: 1.25rem; }
+        .skills { display: grid; gap: 1.25rem 1.5rem; }
+        @media (min-width: 560px) { .skills { grid-template-columns: 1fr 1fr; } }
 
         .skills dt { font-size: 0.875rem; font-weight: 500; color: var(--text); margin-bottom: 0.5rem; }
 
@@ -706,41 +707,13 @@
         .job-meta a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
         .job-summary { color: var(--muted); margin: -0.75rem 0 1.25rem; }
+        .job-small h3 { font-size: 1.25rem; }
+        .bullets a.inline { color: #bae6fd; }
+        .bullets a.inline:hover { text-decoration: underline; text-underline-offset: 3px; }
 
-        /* Title ladder: a real sequence, oldest to newest */
-        .ladder {
-            list-style: none;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            margin-bottom: 1.75rem;
-        }
-
-        .ladder li {
-            display: flex;
-            flex-direction: column;
-            padding: 0.6rem 0.9rem;
-            border: 1px solid var(--line);
-            border-radius: var(--radius-md);
-            background: rgba(255, 255, 255, 0.02);
-            min-width: 8.5rem;
-        }
-
-        @media (max-width: 560px) {
-            .ladder { display: grid; grid-template-columns: 1fr 1fr; }
-            .ladder li { min-width: 0; padding: 0.5rem 0.75rem; }
-            .ladder li.now { grid-column: 1 / -1; }
-        }
-
-        .ladder li span { font-size: 0.9375rem; font-weight: 500; }
-        .ladder li time { font-size: 0.8125rem; color: var(--dim); font-variant-numeric: tabular-nums; }
-
-        .ladder li.now {
-            border-color: rgba(56, 189, 248, 0.45);
-            background: linear-gradient(180deg, rgba(56, 189, 248, 0.1), rgba(129, 140, 248, 0.04));
-        }
-
-        .ladder li.now time { color: #bae6fd; }
+        /* Titles held, oldest to newest: plain text, not a trophy row */
+        .titles { font-size: 0.9375rem; color: var(--dim); margin: -0.75rem 0 1.5rem; max-width: 46rem; }
+        .titles b { color: var(--muted); font-weight: 500; }
 
         .bullets { list-style: none; display: grid; gap: 0.9rem; max-width: 46rem; }
 
@@ -938,7 +911,7 @@
 
         .post:last-of-type { border-bottom: 0; }
 
-        @media (min-width: 760px) { .post { grid-template-columns: 8rem 1fr auto; align-items: baseline; } }
+        @media (min-width: 760px) { .post { grid-template-columns: 8rem 1fr auto auto; align-items: center; } }
 
         .post time { font-size: 0.875rem; color: var(--dim); font-variant-numeric: tabular-nums; }
         .post h3 { font-size: 1.125rem; font-weight: 550; letter-spacing: -0.015em; line-height: 1.35; margin-bottom: 0.25rem; }
@@ -947,8 +920,29 @@
         .post:hover h3 { color: #e0f2fe; }
 
         .more { margin-top: 2rem; color: var(--muted); }
-        .more a { color: #bae6fd; }
-        .more a:hover { text-decoration: underline; text-underline-offset: 3px; }
+        .post .read {
+            justify-self: start;
+            padding: 0.4rem 0.85rem;
+            border: 1px solid var(--line-strong);
+            border-radius: 999px;
+            font-size: 0.875rem;
+            color: #e5e5e5;
+            white-space: nowrap;
+            transition: border-color 0.2s, background 0.2s;
+        }
+        .post:hover .read { border-color: rgba(56, 189, 248, 0.55); background: rgba(56, 189, 248, 0.08); }
+        .btn-outline {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.7rem 1.25rem;
+            border: 1px solid var(--line-strong);
+            border-radius: 999px;
+            font-size: 0.9375rem;
+            color: var(--text);
+            transition: border-color 0.2s, background 0.2s;
+        }
+        .btn-outline:hover { border-color: rgba(56, 189, 248, 0.55); background: rgba(56, 189, 248, 0.08); }
 
         /* ---------- Contact: lamp ---------- */
         .contact { position: relative; text-align: center; padding-top: 9rem; overflow: hidden; }
@@ -1007,7 +1001,8 @@
             border: 1px solid var(--line);
             border-radius: 999px;
             font-size: 0.9375rem;
-            color: var(--muted);
+            color: #e5e5e5;
+            border-color: var(--line-strong);
             transition: color 0.2s, border-color 0.2s, background 0.2s;
         }
 
@@ -1047,7 +1042,7 @@
                 <p class="hero-intro" id="hero-intro">
                     I oversee six engineering teams at Zenmonk Software (FUNIBER's technology subsidiary), building multi-tenant platforms
                     in TypeScript, NestJS and Next.js on Kubernetes. Recently I cut a document-processing job from
-                    <strong>5 minutes to 15 seconds</strong> and made inbox/outbox the messaging standard across 16 microservices.
+                    <strong>30+ minutes to 15 seconds</strong> and made inbox/outbox the messaging standard across 16 microservices.
                 </p>
                 <div class="cta">
                     <a href="cv.html" target="_blank" class="btn-moving"><span>View CV</span></a>
@@ -1085,7 +1080,7 @@
                         <g class="node"><rect x="260" y="20" width="150" height="46" rx="12"/><text x="335" y="47" text-anchor="middle">Module A inbox</text></g>
                         <g class="node"><rect x="260" y="244" width="150" height="46" rx="12"/><text x="335" y="271" text-anchor="middle">Module B inbox</text></g>
                     </svg>
-                    <figcaption id="flow-cap">Inbox/outbox on RabbitMQ, the messaging standard across our services: the event is saved with the data, a CronJob publishes it, and each module's inbox handles it once.</figcaption>
+                    <figcaption id="flow-cap">Inbox/outbox on RabbitMQ, the messaging standard across our 16 microservices: the event is saved with the data, a CronJob publishes it, and each module's inbox handles it once.</figcaption>
                 </figure>
                 </div>
             </div>
@@ -1147,49 +1142,29 @@
                             <span>Delhi</span>
                             <span>June 2023 - Present</span>
                         </p>
-                        <ol class="ladder" aria-label="Titles held, oldest first">
-                            <li><span>Intern</span><time>Jun 2023</time></li>
-                            <li><span>Full Stack Developer</span><time>Sep 2023</time></li>
-                            <li><span>Team Coordinator</span><time>Sep 2024</time></li>
-                            <li><span>Team Lead</span><time>Apr 2025</time></li>
-                            <li class="now"><span>Software Architect</span><time>Aug 2026 – now</time></li>
-                        </ol>
+                        <p class="titles"><b>Software Architect</b> (Aug 2026) · previously Team Lead (Apr 2025), Team Coordinator (Sep 2024), Full Stack Developer (Sep 2023), Intern (Jun 2023)</p>
                         <ul class="bullets">
-                            <li><strong>Performance:</strong> Rebuilt a blocking document-processing route on the Question Management Bank as an <strong>asynchronous, chunked, parallel pipeline</strong> for 10,000+ documents, cutting processing time from <strong>5 minutes to 15 seconds</strong>.</li>
-                            <li><strong>Reliable Messaging:</strong> Introduced the <strong>transactional inbox/outbox pattern</strong> on <strong>RabbitMQ</strong> for reliable message handling; it is now the standard across <strong>16 microservices</strong>, with the outbox dispatcher running as a <strong>Kubernetes CronJob</strong>.</li>
-                            <li><strong>Platform &amp; Delivery:</strong> Ship to <strong>Kubernetes on Acens Cloud (Spain)</strong> via <strong>GitLab CI</strong> (build → test → SonarQube → deploy); since 2025 new projects are <strong>modular monoliths</strong>, each module's RabbitMQ consumers running as their own Deployment.</li>
-                            <li><strong>Testing:</strong> Wrote the <strong>TDD testing guideline</strong> followed across <strong>16 microservices</strong>, with tests and <strong>SonarQube</strong> quality gates in GitLab CI.</li>
-                            <li><strong>Data Migration:</strong> Built a <strong>resumable, job-queue-based migration pipeline</strong> moving an organization's projects, teams, tasks and attachments from a legacy tool into Padmasana, with rate-limited workers, retries and ordered import.</li>
-                            <li><strong>Multi-Tenancy:</strong> Designed <strong>multi-schema tenant isolation</strong> and <strong>runtime-configurable RBAC</strong> for IBMS (Intelligent Business Management System), a multi-tenant SaaS in development for external customers.</li>
-                            <li><strong>Shared Billing Service:</strong> Built a <strong>reusable subscription service</strong> on Stripe: plans managed centrally, <strong>webhooks</strong> keep subscription state in sync and failed payments are retried, so new products don't build their own billing.</li>
-                            <li><strong>New Product:</strong> Designed and built a <strong>multi-tenant salon booking SaaS</strong> from scratch, with Stripe for both platform subscriptions and customer payments.</li>
-                            <li><strong>Leadership:</strong> Oversee <strong>6 teams of 4–5 engineers</strong>: own technical design and RFCs, and run inter-team communication between UI, QA and development under the company SOP.</li>
+                            <li>Cut a 10,000+ document import on the Question Management Bank from <strong>30+ minutes to 15 seconds</strong>: batched writes, worker threads per group, CPU-heavy encryption moved into database plugins, and bulk payloads built in memory and written in one go.</li>
+                            <li>Introduced the <strong>transactional inbox/outbox pattern</strong> on RabbitMQ; it is now the messaging standard across 16 microservices, with the outbox dispatcher running as a Kubernetes CronJob.</li>
+                            <li>Wrote the <strong>TDD testing guideline</strong> followed across the same 16 microservices, with tests and SonarQube quality gates in GitLab CI.</li>
+                            <li>Ship to Kubernetes on Acens Cloud (Spain) via GitLab CI; since 2025 new projects are <strong>modular monoliths</strong>, each module's RabbitMQ consumers running as their own Deployment.</li>
+                            <li>Built a <strong>resumable migration pipeline</strong> moving an organization's projects, teams, tasks and attachments from a legacy tool into Padmasana, with rate-limited workers, retries and ordered import.</li>
+                            <li>Designed <strong>schema-per-tenant isolation and runtime-configurable RBAC</strong> for IBMS, a multi-tenant SaaS in development for external customers.</li>
+                            <li>Built a <strong>reusable Stripe subscription service</strong>: plans managed centrally, webhooks keep state in sync and failed payments are retried, so new products don't build their own billing.</li>
+                            <li>Designed and built a <strong>multi-tenant salon booking SaaS</strong> from scratch, with Stripe for platform subscriptions and customer payments.</li>
+                            <li>Oversee <strong>6 teams of 4–5 engineers</strong>: own technical design and RFCs, and run communication between the UI, QA and development teams under the company SOP.</li>
                         </ul>
                     </article>
 
-                    <article class="job">
-                        <h3>Freelance Full-Stack Engineer (Part-time)</h3>
+                    <article class="job job-small">
+                        <h3>Freelance, part-time</h3>
                         <p class="job-meta">
-                            <span>Buck</span>
-                            <a href="https://buckstreaming.com" target="_blank" rel="noopener">buckstreaming.com</a>
+                            <span>Remote</span>
                             <span>2025 - Present</span>
                         </p>
-                        <p class="job-summary">Live-streaming platform for fitness creators</p>
                         <ul class="bullets">
-                            <li>Built <strong>Stripe</strong> subscription billing via webhooks, tier-based access to classes and posts, and live chat on <strong>Socket.IO</strong>.</li>
-                        </ul>
-                    </article>
-
-                    <article class="job">
-                        <h3>Freelance Full-Stack Engineer (Part-time)</h3>
-                        <p class="job-meta">
-                            <span>Maity</span>
-                            <a href="https://maity.pro" target="_blank" rel="noopener">maity.pro</a>
-                            <span>2025 - Present</span>
-                        </p>
-                        <p class="job-summary">AI studio for on-brand marketing videos and campaigns</p>
-                        <ul class="bullets">
-                            <li>Built <strong>credit-based billing</strong> (Stripe subscriptions, top-ups, coupons, idempotent per-operation pricing, refunds for failed jobs) and per-user feature access control.</li>
+                            <li><a class="inline" href="https://buckstreaming.com" target="_blank" rel="noopener">Buck</a>, a live-streaming platform for fitness creators: built <strong>Stripe subscription billing</strong> via webhooks, tier-based access to classes and posts, and Socket.IO live chat.</li>
+                            <li><a class="inline" href="https://maity.pro" target="_blank" rel="noopener">Maity</a>, an AI studio for on-brand marketing videos: built <strong>credit-based billing</strong> (Stripe subscriptions, top-ups, coupons, idempotent per-operation pricing, refunds for failed jobs) and per-user feature access.</li>
                         </ul>
                     </article>
                 </div>
@@ -1207,22 +1182,26 @@
                     <article class="card tile span-3">
                         <div class="pipeline-wrap">
                             <div>
-                                <h3>Question bank import: 5 min → 15 s</h3>
+                                <h3>Question bank import: 30+ min → 15 s</h3>
                                 <p class="where">Question Management Bank, Node.js</p>
                                 <p>
-                                    A synchronous route that processed 10,000+ exam question documents blocked the Node.js event loop
-                                    for five minutes. I rewrote it as an asynchronous pipeline that splits the documents into chunks
-                                    and processes them in parallel. It now finishes in about 15 seconds, and the API stays responsive
-                                    while it runs.
+                                    Importing 10,000+ exam question documents took more than 30 minutes. Batching the writes got it
+                                    to about 5. The rest came from processing groups on worker threads, moving the CPU-heavy
+                                    encryption and decryption into database plugins, and building each batch in memory so it goes
+                                    to the database in one write. It now finishes in about 15 seconds.
                                 </p>
                             </div>
-                            <figure class="pipeline" id="pipeline" aria-label="Animation comparing the import before and after: about 5 minutes in sequence versus about 15 seconds in parallel chunks">
+                            <figure class="pipeline" id="pipeline" aria-label="Animation comparing the import: over 30 minutes one at a time, about 5 minutes batched, about 15 seconds in parallel">
                                 <div class="run before">
                                     <div class="run-head"><span>Before: one document at a time</span><span class="run-clock" data-clock="before">0:00</span></div>
                                     <div class="cells" data-cells="seq" aria-hidden="true"></div>
                                 </div>
+                                <div class="run before">
+                                    <div class="run-head"><span>Batched writes</span><span class="run-clock" data-clock="mid">0:00</span></div>
+                                    <div class="cells" data-cells="mid" aria-hidden="true"></div>
+                                </div>
                                 <div class="run after">
-                                    <div class="run-head"><span>After: chunks in parallel</span><span class="run-clock" data-clock="after">0:00</span></div>
+                                    <div class="run-head"><span>After: worker threads, bulk writes</span><span class="run-clock" data-clock="after">0:00</span></div>
                                     <div class="cells" data-cells="par" aria-hidden="true"></div>
                                 </div>
                                 <figcaption class="pipeline-foot">
@@ -1414,21 +1393,14 @@
                 <!-- Hand-picked articles (static on purpose: no third-party feed, no loading state) -->
                 <div class="posts" id="posts">
                     <div class="posts-hl" id="posts-hl" aria-hidden="true"></div>
-                    <a class="post" target="_blank" rel="noopener" href="https://blog.stackademic.com/i-wasted-3-days-writing-perfect-code-the-ugly-truth-about-clean-code-in-2026-732773793f2c">
-                        <time datetime="2026-06-18">Jun 18, 2026</time>
-                        <div>
-                            <h3>I Wasted 3 Days Writing "Perfect" Code: The Truth About Clean Code in 2026</h3>
-                            <p>What over-abstracting a small ingestion module taught me about when patterns pay off and when they don't.</p>
-                        </div>
-                        <span class="tags">Software Design, Trade-offs</span>
-                    </a>
                     <a class="post" target="_blank" rel="noopener" href="https://blog.stackademic.com/beyond-simple-middleware-designing-a-runtime-configurable-rbac-for-multi-tenant-erps-50580955bd78">
                         <time datetime="2026-04-28">Apr 28, 2026</time>
                         <div>
                             <h3>Beyond Simple Middleware: Designing a Runtime-Configurable RBAC for Multi-Tenant ERPs</h3>
-                            <p>How our authorization evolved from route middleware into a tenant-aware permission system configured at runtime.</p>
+                            <p>Designing tenant-aware RBAC that is configured at runtime: dynamic permissions, schema-per-tenant isolation and safe cache refresh.</p>
                         </div>
                         <span class="tags">RBAC, Multi-Tenant</span>
+                        <span class="read">Read on Medium <svg class="ext" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></span>
                     </a>
                     <a class="post" target="_blank" rel="noopener" href="https://medium.com/readers-club/rabbitmq-vs-kafka-theyre-not-twins-one-s-a-smart-postman-the-other-a-never-ending-firehose-8be6b6d310ab">
                         <time datetime="2026-01-29">Jan 29, 2026</time>
@@ -1437,9 +1409,10 @@
                             <p>When a smart broker with routing and dead-letter queues fits, and when you need a replayable log instead.</p>
                         </div>
                         <span class="tags">Messaging, RabbitMQ, Kafka</span>
+                        <span class="read">Read on Medium <svg class="ext" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></span>
                     </a>
                 </div>
-                <p class="more">More articles on <a href="https://medium.com/@uttamgupta2712" target="_blank" rel="noopener">Medium</a>.</p>
+                <p class="more"><a class="btn-outline" href="https://medium.com/@uttamgupta2712" target="_blank" rel="noopener">All articles on Medium <svg class="ext" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a></p>
             </div>
         </section>
 
@@ -1487,7 +1460,7 @@
 
         // Hero intro: word-by-word reveal
         const intro = document.getElementById('hero-intro');
-        if (intro && !reduce) {
+        if (false && intro && !reduce) {
             let i = 0;
             const wrap = node => {
                 [...node.childNodes].forEach(n => {
@@ -1573,13 +1546,15 @@
         }
 
         // Pipeline: 200 squares (about 50 documents each), 40 columns (20 on phones).
-        // Before: filled one by one over 300 s. After: every row in parallel, column by column, over 15 s.
+        // Before: one by one over 30 min. Batched: one by one over 5 min. After: every row in parallel, column by column, over 15 s.
         const fig = document.getElementById('pipeline');
         if (fig) {
             const N = 200, COLS = window.innerWidth < 600 ? 20 : 40;
-            const SPEED = 37.5;              // 300 s of real time plays in 8 s
-            const BEFORE_MS = 300000, AFTER_MS = 15000;
+            const SPEED = 180;               // 30 min of real time plays in 10 s
+            const BEFORE_MS = 1800000, MID_MS = 300000, AFTER_MS = 15000;
             const seq = fig.querySelector('[data-cells="seq"]');
+            const mid = fig.querySelector('[data-cells="mid"]');
+            const clockM = fig.querySelector('[data-clock="mid"]');
             const par = fig.querySelector('[data-cells="par"]');
             const clockB = fig.querySelector('[data-clock="before"]');
             const clockA = fig.querySelector('[data-clock="after"]');
@@ -1589,7 +1564,7 @@
                 for (let i = 0; i < N; i++) { const c = document.createElement('i'); el.appendChild(c); out.push(c); }
                 return out;
             };
-            const seqCells = make(seq), parCells = make(par);
+            const seqCells = make(seq), midCells = make(mid), parCells = make(par);
             const fmt = ms => {
                 const s = Math.round(ms / 1000);
                 return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
@@ -1597,8 +1572,11 @@
             let raf = 0, start = 0;
 
             const render = simMs => {
-                const b = Math.min(simMs, BEFORE_MS), a = Math.min(simMs, AFTER_MS);
+                const b = Math.min(simMs, BEFORE_MS), m = Math.min(simMs, MID_MS), a = Math.min(simMs, AFTER_MS);
                 const seqOn = Math.floor(b / BEFORE_MS * N);
+                const midOn = Math.floor(m / MID_MS * N);
+                midCells.forEach((c, i) => c.classList.toggle('on', i < midOn));
+                clockM.textContent = fmt(m);
                 const colOn = Math.ceil(a / AFTER_MS * COLS);
                 seqCells.forEach((c, i) => c.classList.toggle('on', i < seqOn));
                 parCells.forEach((c, i) => c.classList.toggle('on', (i % COLS) < colOn));

@@ -44,12 +44,14 @@ const RESUME = {
     backend_fullstack: {
       label: "Backend & Full-Stack Engineer",
       title: "Backend & Full-Stack Engineer",
+      companyFirst: true,
       summary:
-        "Backend-focused full-stack engineer with 3+ years (full-time since Sep 2023) building multi-tenant SaaS in TypeScript, " +
-        "Node.js, NestJS, PostgreSQL, MongoDB, RabbitMQ and Next.js on Kubernetes. Cut a document-processing job from 5 minutes " +
-        "to 15 seconds, made inbox/outbox and TDD the standard across 16 microservices, and oversee 6 engineering teams.",
+        "Backend engineer with 3+ years (full-time since Sep 2023) building REST APIs, microservices and multi-tenant SaaS in " +
+        "TypeScript, Node.js, NestJS, PostgreSQL, MongoDB, Redis and RabbitMQ, deployed with Docker and Kubernetes, plus Next.js " +
+        "frontends. Cut a 10,000+ document import from 30+ minutes to 15 seconds, and made inbox/outbox messaging and TDD the " +
+        "standard across 16 microservices.",
       bullets: {
-        zenmonk: ["latency", "outbox", "tdd", "platform", "rbac", "subscription", "lead"],
+        zenmonk: ["latency", "outbox", "tdd", "rbac", "migration", "subscription", "platform"],
         buck: ["buck-stripe"],
         maity: ["maity-billing"],
       },
@@ -61,11 +63,11 @@ const RESUME = {
           "I'm applying for the {role} role at {company}. I'm a backend-focused full-stack engineer with 3+ years building " +
           "production systems in TypeScript, Node.js and Next.js: multi-tenant platforms, reliable messaging and data pipelines.",
         body:
-          "At Zenmonk Software I cut a document-processing route on our question bank from 5 minutes to 15 seconds by " +
-          "moving it to an asynchronous, chunked pipeline; introduced the inbox/outbox pattern that is now our standard " +
+          "At Zenmonk Software I cut a 10,000+ document import on our question bank from over 30 minutes to 15 seconds " +
+          "with batched bulk writes, worker threads and encryption moved into database plugins; introduced the inbox/outbox pattern that is now our standard " +
           "for reliable messaging; and built a resumable, rate-limit-aware pipeline that migrated an organization's " +
           "project history into our own platform. Our services run on Kubernetes behind a GitLab CI pipeline with " +
-          "SonarQube, and I wrote the TDD guideline our 16 microservices follow. I oversee 6 engineering teams.",
+          "SonarQube, and I wrote the TDD guideline our 16 microservices follow.",
         close:
           "I'd welcome the chance to talk about how I can help your backend team ship reliable systems. Thank you for your time.",
       },
@@ -123,7 +125,7 @@ const RESUME = {
         {
           id: "latency",
           lead: "Performance",
-          text: "Rebuilt a blocking document-processing route on the Question Management Bank as an <strong>asynchronous, chunked, parallel pipeline</strong> for 10,000+ documents, cutting processing time from <strong>5 minutes to 15 seconds</strong>.",
+          text: "Cut a 10,000+ document import from <strong>30+ minutes to 15 seconds</strong> with batched <strong>bulk writes</strong>, <strong>worker threads</strong> per group and CPU-heavy encryption moved into database plugins.",
         },
         {
           id: "outbox",

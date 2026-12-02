@@ -93,12 +93,17 @@
         ? ` &middot; <a href="${esc(job.url)}" target="_blank" rel="noopener" class="live-link">${esc(job.url.replace(/^https?:\/\//, ''))}</a>`
         : '';
       const prog = progressionLine(job);
+      // companyFirst: the company is the heading and the titles sit in the plain progression line,
+      // so the latest title is not the most prominent thing on the CV.
+      const companyFirst = preset.companyFirst && job.titles && job.titles.length > 1;
+      const heading = companyFirst ? esc(job.company) : titleLine(job);
+      const sub = companyFirst ? (url ? url.replace(/^ &middot; /, '') : '') : `${esc(job.company)}${url}`;
       return `
         <div class="experience-item">
           <div class="exp-header">
             <div>
-              <h3>${titleLine(job)}</h3>
-              <div class="company">${esc(job.company)}${url}</div>
+              <h3>${heading}</h3>
+              ${sub ? `<div class="company">${sub}</div>` : ''}
             </div>
             <span class="date">${esc(job.dates)}</span>
           </div>
