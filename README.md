@@ -46,7 +46,7 @@ Same team scope as Team Coordinator — the same 5–6 engineers, not a larger h
 - Translating business requirements into technical deliverables via event modeling — the discovery layer upstream of architecture decisions on IBMS and Padmasana.
 
 ### 2.5 Software Architect
-Scope moved from single-team technical authority to organization-wide architecture ownership — no longer tied to one team's delivery, but accountable for how systems are designed and migrated across the organization. Three efforts define this stage so far:
+Scope moved from single-team technical authority to organization-wide architecture ownership. Now oversees 6 teams of 4–5 engineers each and runs inter-team communication between the UI, QA and development teams under the company SOP. Three efforts define this stage so far:
 - Designed and executed a full legacy-data-migration pipeline into Padmasana (Section 3.5) — end to end, from extraction architecture through phased production rollout.
 - Architected a new product line from the ground up — a multi-tenant salon booking platform (Section 3.6) — rather than extending an existing one.
 - Architected a generic subscription service (Section 3.7) designed to be shared across products, so no product has to re-implement its own payment and plan flow.
@@ -112,7 +112,7 @@ Work that isn't scoped to a single product but applies across all of them:
 - **Deployment:** every project runs on Kubernetes on Acens Cloud (a Spain-based cloud provider), one namespace per project with its own TLS config. GitLab CI pipeline: build → test → SonarQube → submit test report → deploy. Only the Next.js frontend is exposed through an Ingress; backends are private and reached over internal cluster networking.
 - **Architecture shift:** new projects moved from microservices to a modular monolith in 2025 (existing projects unchanged). Each module keeps its own boundary and runs its message consumers as a separate Kubernetes Deployment; the outbox dispatcher runs as a Kubernetes CronJob.
 - **Testing:** TDD on company projects, with tests for every entity, handler, controller, processor and third-party integration, run in CI alongside SonarQube.
-- **Resilient Message Handling:** implemented the inbox/outbox pattern on RabbitMQ as the organization's standard approach to reliable messaging; now used across all services.
+- **Resilient Message Handling:** implemented the inbox/outbox pattern on RabbitMQ as the organization's standard approach to reliable messaging; now used across 16 microservices, alongside the TDD testing guideline.
 - **Backend architecture standard:** Domain-Driven Design, SOLID principles, and CQRS applied across backend projects.
 - **Frontend architecture standard:** Feature-Sliced Design (FSD) applied across frontend projects.
 
@@ -126,8 +126,8 @@ Two categories, both documented on the portfolio site but distinct in nature: pa
 
 | Project | Description | Problem Addressed | Stack | Live Link |
 |---|---|---|---|---|
-| **Buck** | Creator-subscription live-streaming platform | End-to-end platform build: authentication, subscription access, payments, and real-time viewer interaction for creators streaming live and monetizing via subscription or ad-supported free tiers | Next.js, Socket.IO, Stripe | [buckstreaming.com](https://buckstreaming.com) |
-| **Maity** | AI-powered video-personalization platform for sales outreach | Personalized video generation at scale for sales teams — implemented the video generation pipeline itself, plus campaign management, CRM integrations, video delivery backend, and engagement analytics | React, AI video generation, CRM integrations | [maity.pro](https://maity.pro) |
+| **Buck** (part-time, 2025 – present) | Live-streaming platform for fitness creators | Stripe subscription billing via webhooks, tier-based access to classes and posts, live chat | Next.js, Socket.IO, Stripe | [buckstreaming.com](https://buckstreaming.com) |
+| **Maity** (part-time, 2025 – present) | AI studio for on-brand marketing videos and campaigns | Credit-based billing (Stripe subscriptions, top-ups, coupons, idempotent per-operation pricing, refunds), per-user feature access control, AI campaign planner, admin cost reporting | Next.js, Node.js/Express, MongoDB, Stripe | [maity.pro](https://maity.pro) |
 
 Both were client engagements with full platform ownership — end-to-end delivery (architecture through deployment) rather than exploratory or portfolio-building work.
 
@@ -153,7 +153,6 @@ Both were client engagements with full platform ownership — end-to-end deliver
 
 - **B.Tech, Computer Science & Engineering** — Lovely Professional University, 2020–2024, 7.86 CGPA
 - Class XII — Holy Angels Sr. Sec. School, 92% aggregate
-- Google Cloud Skills Boost — Game 7053 (completed March 2026)
 
 ---
 

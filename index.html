@@ -905,6 +905,7 @@
         .replay:hover { color: var(--text); background: rgba(255, 255, 255, 0.08); }
 
         /* ---------- Education ---------- */
+        @media (min-width: 760px) { .bento.edu { grid-template-columns: repeat(2, 1fr); } }
         .edu .tile h3 { font-size: 1.125rem; }
         .edu .school { font-size: 0.875rem; color: var(--dim); margin-bottom: 0.4rem; }
         .edu .stat { margin-top: 1rem; font-size: 1.5rem; font-weight: 600; letter-spacing: -0.02em; }
@@ -1041,13 +1042,12 @@
             <div class="container">
                 <div class="hero-layout">
                 <div>
-                <p class="hero-badge"><span class="pulse">Open to roles</span> India, Germany, the USA and Japan</p>
                 <h1 class="grad-text">Uttam Gupta</h1>
                 <p class="hero-role">Backend &amp; Full-Stack Engineer<span class="where">Delhi, India</span></p>
                 <p class="hero-intro" id="hero-intro">
-                    I lead a 5–6 person team at Zenmonk Software (FUNIBER's technology subsidiary), building multi-tenant platforms
+                    I oversee six engineering teams at Zenmonk Software (FUNIBER's technology subsidiary), building multi-tenant platforms
                     in TypeScript, NestJS and Next.js on Kubernetes. Recently I cut a document-processing job from
-                    <strong>5 minutes to 15 seconds</strong> and made inbox/outbox the messaging standard across our services.
+                    <strong>5 minutes to 15 seconds</strong> and made inbox/outbox the messaging standard across 16 microservices.
                 </p>
                 <div class="cta">
                     <a href="cv.html" target="_blank" class="btn-moving"><span>View CV</span></a>
@@ -1100,26 +1100,26 @@
                             <h2 class="grad-text">About</h2>
                         </div>
                         <p>
-                            I've been at Zenmonk since June 2023, starting as an intern. Most of my work is backend: NestJS
+                            I joined Zenmonk as an intern in June 2023 and have been full-time since September 2023. Most of my work is backend: NestJS
                             services on PostgreSQL and MongoDB, the messaging between them, and data migrations. I also build
                             the Next.js frontends that sit on top.
                         </p>
                         <p>
                             Our services run on Kubernetes behind a GitLab CI pipeline (build, test, SonarQube, report,
-                            deploy), and I write them test-first.
+                            deploy), and I wrote the TDD guideline our 16 microservices follow.
                         </p>
                         <p>
-                            As team lead I own technical design and RFCs, review code, pair with the team, and run
-                            event-modeling sessions to turn business requirements into system designs.
+                            I oversee six teams of 4–5 engineers: I own technical design and RFCs, review code, and run
+                            communication between the UI, QA and development teams.
                         </p>
                     </div>
 
                     <div class="card tile" aria-labelledby="skills-title">
                         <h3 id="skills-title" style="margin-bottom: 1.25rem;">Skills</h3>
                         <dl class="skills">
-                            <div><dt>Backend</dt><dd data-chips>Node.js, NestJS, Express, RabbitMQ, DDD, SOLID, CQRS, event modeling, modular monolith, inbox/outbox, sagas, multi-tenancy, REST, WebSockets</dd></div>
+                            <div><dt>Backend</dt><dd data-chips>Node.js, NestJS, Express, microservices, RabbitMQ, inbox/outbox, multi-tenancy, Stripe, REST, WebSockets</dd></div>
                             <div><dt>Frontend</dt><dd data-chips>React, Next.js, Redux Toolkit, Tailwind CSS, list virtualization</dd></div>
-                            <div><dt>Data</dt><dd data-chips>PostgreSQL, MongoDB (field-level encryption), Redis, schema-per-tenant isolation</dd></div>
+                            <div><dt>Data</dt><dd data-chips>PostgreSQL, MongoDB, Redis, schema-per-tenant isolation</dd></div>
                             <div><dt>Languages</dt><dd data-chips>TypeScript, JavaScript, SQL, Python, Rust (hobby)</dd></div>
                             <div><dt>DevOps</dt><dd data-chips>Docker, Kubernetes (namespaces, Ingress, TLS, CronJobs), GitLab CI/CD, Linux, Acens Cloud (Spain)</dd></div>
                             <div><dt>Testing</dt><dd data-chips>TDD, Jest, unit and integration tests, SonarQube</dd></div>
@@ -1156,43 +1156,40 @@
                         </ol>
                         <ul class="bullets">
                             <li><strong>Performance:</strong> Rebuilt a blocking document-processing route on the Question Management Bank as an <strong>asynchronous, chunked, parallel pipeline</strong> for 10,000+ documents, cutting processing time from <strong>5 minutes to 15 seconds</strong>.</li>
-                            <li><strong>Reliable Messaging:</strong> Introduced the <strong>transactional inbox/outbox pattern</strong> on <strong>RabbitMQ</strong> for reliable message handling; it is now the standard across all of the organization's services, with the outbox dispatcher running as a <strong>Kubernetes CronJob</strong>.</li>
+                            <li><strong>Reliable Messaging:</strong> Introduced the <strong>transactional inbox/outbox pattern</strong> on <strong>RabbitMQ</strong> for reliable message handling; it is now the standard across <strong>16 microservices</strong>, with the outbox dispatcher running as a <strong>Kubernetes CronJob</strong>.</li>
                             <li><strong>Platform &amp; Delivery:</strong> Ship to <strong>Kubernetes on Acens Cloud (Spain)</strong> via <strong>GitLab CI</strong> (build → test → SonarQube → deploy); since 2025 new projects are <strong>modular monoliths</strong>, each module's RabbitMQ consumers running as their own Deployment.</li>
-                            <li><strong>Testing:</strong> Work <strong>test-first (TDD)</strong>: every entity, handler, controller, processor and third-party integration has tests, run in CI alongside <strong>SonarQube</strong>.</li>
+                            <li><strong>Testing:</strong> Wrote the <strong>TDD testing guideline</strong> followed across <strong>16 microservices</strong>, with tests and <strong>SonarQube</strong> quality gates in GitLab CI.</li>
                             <li><strong>Data Migration:</strong> Built a <strong>resumable, job-queue-based migration pipeline</strong> moving an organization's projects, teams, tasks and attachments from a legacy tool into Padmasana, with rate-limited workers, retries and ordered import.</li>
                             <li><strong>Multi-Tenancy:</strong> Designed <strong>multi-schema tenant isolation</strong> and <strong>runtime-configurable RBAC</strong> for IBMS (Intelligent Business Management System), a multi-tenant SaaS in development for external customers.</li>
-                            <li><strong>Shared Billing Service:</strong> Architected a <strong>reusable subscription service</strong> on Stripe: plans managed centrally, <strong>webhooks</strong> keep subscription state in sync and failed payments are retried, so new products don't build their own billing.</li>
-                            <li><strong>New Product:</strong> Architected a <strong>multi-tenant salon booking SaaS</strong> from scratch, with Stripe for both platform subscriptions and customer payments.</li>
-                            <li><strong>Long-Running Workflows:</strong> Built a <strong>database-level saga mechanism</strong> to run long, multi-step survey processes reliably without an external orchestrator.</li>
-                            <li><strong>Team Leadership:</strong> Lead a <strong>5–6 person team</strong>: own technical design and RFCs, mentor through code review and pairing, and set the team's DDD/SOLID/CQRS and Feature-Sliced Design conventions.</li>
+                            <li><strong>Shared Billing Service:</strong> Built a <strong>reusable subscription service</strong> on Stripe: plans managed centrally, <strong>webhooks</strong> keep subscription state in sync and failed payments are retried, so new products don't build their own billing.</li>
+                            <li><strong>New Product:</strong> Designed and built a <strong>multi-tenant salon booking SaaS</strong> from scratch, with Stripe for both platform subscriptions and customer payments.</li>
+                            <li><strong>Leadership:</strong> Oversee <strong>6 teams of 4–5 engineers</strong>: own technical design and RFCs, and run inter-team communication between UI, QA and development under the company SOP.</li>
                         </ul>
                     </article>
 
                     <article class="job">
-                        <h3>Freelance Full-Stack Engineer</h3>
+                        <h3>Freelance Full-Stack Engineer (Part-time)</h3>
                         <p class="job-meta">
                             <span>Buck</span>
                             <a href="https://buckstreaming.com" target="_blank" rel="noopener">buckstreaming.com</a>
-                            <span>Jan 2024 - June 2024</span>
+                            <span>2025 - Present</span>
                         </p>
-                        <p class="job-summary">Creator-subscription live-streaming platform, built end to end for the client</p>
+                        <p class="job-summary">Live-streaming platform for fitness creators</p>
                         <ul class="bullets">
-                            <li><strong>Billing &amp; Access:</strong> Built the subscription backend on <strong>Stripe webhooks</strong> for billing lifecycles and tier-based access control.</li>
-                            <li><strong>Real-Time:</strong> Built live chat and viewer interaction with <strong>Socket.IO</strong> for concurrent broadcasts.</li>
+                            <li>Built <strong>Stripe</strong> subscription billing via webhooks, tier-based access to classes and posts, and live chat on <strong>Socket.IO</strong>.</li>
                         </ul>
                     </article>
 
                     <article class="job">
-                        <h3>Freelance Full-Stack AI Engineer</h3>
+                        <h3>Freelance Full-Stack Engineer (Part-time)</h3>
                         <p class="job-meta">
                             <span>Maity</span>
                             <a href="https://maity.pro" target="_blank" rel="noopener">maity.pro</a>
-                            <span>July 2024 - Dec 2024</span>
+                            <span>2025 - Present</span>
                         </p>
-                        <p class="job-summary">AI video personalization platform for sales outreach</p>
+                        <p class="job-summary">AI studio for on-brand marketing videos and campaigns</p>
                         <ul class="bullets">
-                            <li><strong>AI Video Pipeline:</strong> Built the <strong>asynchronous video-generation pipeline</strong> that produces personalized sales videos from generative models and delivers them to recipients.</li>
-                            <li><strong>CRM &amp; Analytics:</strong> Integrated <strong>CRM webhooks</strong> to trigger campaigns and built engagement-analytics endpoints for sales teams.</li>
+                            <li>Built <strong>credit-based billing</strong> (Stripe subscriptions, top-ups, coupons, idempotent per-operation pricing, refunds for failed jobs) and per-user feature access control.</li>
                         </ul>
                     </article>
                 </div>
@@ -1403,11 +1400,6 @@
                         <h3>Class XII</h3>
                         <p class="stat">92% <small>Aggregate</small></p>
                     </div>
-                    <div class="card tile">
-                        <p class="school">Certifications</p>
-                        <h3>Google Cloud Skills Boost</h3>
-                        <p style="margin-top: 1rem;">Completed Game 7053 (March 2026)</p>
-                    </div>
                 </div>
             </div>
         </section>
@@ -1457,7 +1449,7 @@
             <div class="container">
                 <h2 class="grad-text">Contact</h2>
                 <p>
-                    Open to mid-senior Backend and Full-Stack Engineer roles in India, Germany, the USA and Japan.
+                    Open to mid-senior Backend and Full-Stack Engineer roles.
                     Email is the quickest way to reach me.
                 </p>
                 <a class="email" href="mailto:uttamgupta2712@gmail.com">uttamgupta2712@gmail.com</a>

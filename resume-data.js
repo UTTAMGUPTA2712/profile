@@ -45,16 +45,15 @@ const RESUME = {
       label: "Backend & Full-Stack Engineer",
       title: "Backend & Full-Stack Engineer",
       summary:
-        "Backend-focused full-stack engineer with 3+ years building multi-tenant SaaS and business platforms in TypeScript, Node.js, " +
-        "NestJS, PostgreSQL/MongoDB, RabbitMQ and Next.js on Kubernetes. Cut a document-processing job from 5 minutes to 15 seconds, " +
-        "introduced the inbox/outbox messaging standard now used across all services, and migrated an organization's " +
-        "project history into a new platform. Test-driven; lead a 5–6 person team through code review and RFCs.",
+        "Backend-focused full-stack engineer with 3+ years (full-time since Sep 2023) building multi-tenant SaaS in TypeScript, " +
+        "Node.js, NestJS, PostgreSQL, MongoDB, RabbitMQ and Next.js on Kubernetes. Cut a document-processing job from 5 minutes " +
+        "to 15 seconds, made inbox/outbox and TDD the standard across 16 microservices, and oversee 6 engineering teams.",
       bullets: {
-        zenmonk: ["latency", "outbox", "platform", "migration", "rbac", "subscription", "salon", "virtualization"],
-        buck: ["buck-stripe", "buck-socket"],
-        maity: ["maity-pipeline"],
+        zenmonk: ["latency", "outbox", "tdd", "platform", "rbac", "subscription", "lead"],
+        buck: ["buck-stripe"],
+        maity: ["maity-billing"],
       },
-      projects: ["axon", "bookshelf-tutor"],
+      projects: ["axon"],
       projectsHeading: "Side Projects",
       skills: ["Backend & Architecture", "Databases & Storage", "Frontend", "DevOps & Delivery", "Testing & Quality", "Languages"],
       coverLetter: {
@@ -66,7 +65,7 @@ const RESUME = {
           "moving it to an asynchronous, chunked pipeline; introduced the inbox/outbox pattern that is now our standard " +
           "for reliable messaging; and built a resumable, rate-limit-aware pipeline that migrated an organization's " +
           "project history into our own platform. Our services run on Kubernetes behind a GitLab CI pipeline with " +
-          "SonarQube, and I write them test-first. I also lead a 5–6 person team through code review and RFCs.",
+          "SonarQube, and I wrote the TDD guideline our 16 microservices follow. I oversee 6 engineering teams.",
         close:
           "I'd welcome the chance to talk about how I can help your backend team ship reliable systems. Thank you for your time.",
       },
@@ -78,12 +77,12 @@ const RESUME = {
       summary:
         "Full-stack engineer with 3+ years turning business requirements into shipped software. I run event-modeling " +
         "sessions with stakeholders, then design and build the system end to end in TypeScript, Node.js and React. " +
-        "Delivered two client platforms end to end, from architecture to deployment (live streaming with Stripe billing; " +
-        "AI video personalization with CRM integrations), and build applied-AI tools on local and cloud LLMs.",
+        "Part-time, I build client platforms (fitness live streaming with Stripe billing; an AI marketing-video studio), " +
+        "and I build applied-AI tools on local and cloud LLMs.",
       bullets: {
         zenmonk: ["requirements", "migration", "subscription", "salon", "latency", "lead"],
-        buck: ["buck-ownership", "buck-stripe", "buck-socket"],
-        maity: ["maity-pipeline", "maity-crm"],
+        buck: ["buck-ownership", "buck-stripe"],
+        maity: ["maity-billing", "maity-access"],
       },
       projects: ["axon", "bookshelf-tutor", "codemind"],
       projectsHeading: "Selected AI Projects",
@@ -93,9 +92,8 @@ const RESUME = {
           "I'm applying for the {role} role at {company}. I'm a full-stack engineer with 3+ years taking business " +
           "problems from first conversation to production, most recently on client platforms I delivered end to end.",
         body:
-          "For Buck I built a creator live-streaming platform from scratch (auth, Stripe subscriptions, real-time viewer " +
-          "interaction), and for Maity an AI video-personalization pipeline with CRM integrations and engagement " +
-          "analytics. At Zenmonk Software I run event-modeling sessions to turn stakeholder requirements into system " +
+          "For Buck I built a live-streaming platform for fitness creators (auth, Stripe subscriptions, real-time chat), " +
+          "and for Maity, an AI marketing-video studio, I built the credit-based billing and feature access control. At Zenmonk Software I run event-modeling sessions to turn stakeholder requirements into system " +
           "designs, built a resumable pipeline that migrated an organization's project history into our platform, and " +
           "designed a reusable Stripe subscription service for our products.",
         close:
@@ -130,7 +128,7 @@ const RESUME = {
         {
           id: "outbox",
           lead: "Reliable Messaging",
-          text: "Introduced the <strong>transactional inbox/outbox pattern</strong> on <strong>RabbitMQ</strong> for reliable message handling; it is now the standard across all of the organization's services, with the outbox dispatcher running as a <strong>Kubernetes CronJob</strong>.",
+          text: "Introduced the <strong>transactional inbox/outbox pattern</strong> on <strong>RabbitMQ</strong> for reliable message handling; it is now the standard across <strong>16 microservices</strong>, with the outbox dispatcher running as a <strong>Kubernetes CronJob</strong>.",
         },
         {
           id: "platform",
@@ -140,7 +138,7 @@ const RESUME = {
         {
           id: "tdd",
           lead: "Testing",
-          text: "Work <strong>test-first (TDD)</strong>: every entity, handler, controller, processor and third-party integration has tests, run in CI alongside <strong>SonarQube</strong>.",
+          text: "Wrote the <strong>TDD testing guideline</strong> followed across <strong>16 microservices</strong>, with tests and <strong>SonarQube</strong> quality gates in GitLab CI.",
         },
         {
           id: "migration",
@@ -160,12 +158,12 @@ const RESUME = {
         {
           id: "subscription",
           lead: "Shared Billing Service",
-          text: "Architected a <strong>reusable subscription service</strong> on Stripe: plans managed centrally, <strong>webhooks</strong> keep subscription state in sync and failed payments are retried, so new products don't build their own billing.",
+          text: "Built a <strong>reusable subscription service</strong> on Stripe: plans managed centrally, <strong>webhooks</strong> keep subscription state in sync and failed payments are retried, so new products don't build their own billing.",
         },
         {
           id: "salon",
           lead: "New Product",
-          text: "Architected a <strong>multi-tenant salon booking SaaS</strong> from scratch, with Stripe for both platform subscriptions and customer payments.",
+          text: "Designed and built a <strong>multi-tenant salon booking SaaS</strong> from scratch, with Stripe for both platform subscriptions and customer payments.",
         },
         {
           id: "saga",
@@ -199,53 +197,48 @@ const RESUME = {
         },
         {
           id: "lead",
-          lead: "Team Leadership",
-          text: "Lead a <strong>5–6 person team</strong>: own technical design and RFCs, mentor through code review and pairing, and set the team's DDD/SOLID/CQRS and Feature-Sliced Design conventions.",
+          lead: "Leadership",
+          text: "Oversee <strong>6 teams of 4–5 engineers</strong>: own technical design and RFCs, and run inter-team communication between UI, QA and development under the company SOP.",
         },
       ],
     },
     {
       id: "buck",
       company: "Buck",
-      role: "Freelance Full-Stack Engineer",
+      role: "Freelance Full-Stack Engineer (Part-time)",
       location: "Remote",
       url: "https://buckstreaming.com",
-      dates: "Jan 2024 – June 2024",
+      dates: "2025 – Present",
       bullets: [
         {
           id: "buck-ownership",
           lead: "End-to-End Delivery",
-          text: "Built a creator-subscription <strong>live-streaming platform</strong> for the client from architecture through deployment.",
+          text: "Built and maintain a <strong>live-streaming platform for fitness creators</strong>: live classes, subscriber-only content and paid post unlocks.",
         },
         {
           id: "buck-stripe",
           lead: "Billing & Access",
-          text: "Built the subscription backend on <strong>Stripe webhooks</strong> for billing lifecycles and tier-based access control.",
-        },
-        {
-          id: "buck-socket",
-          lead: "Real-Time",
-          text: "Built live chat and viewer interaction with <strong>Socket.IO</strong> for concurrent broadcasts.",
+          text: "Built a fitness live-streaming platform with <strong>Stripe</strong> subscription billing via <strong>webhooks</strong>, tier-based access and live chat on <strong>Socket.IO</strong>.",
         },
       ],
     },
     {
       id: "maity",
       company: "Maity",
-      role: "Freelance Full-Stack AI Engineer",
+      role: "Freelance Full-Stack Engineer (Part-time)",
       location: "Remote",
       url: "https://maity.pro",
-      dates: "July 2024 – Dec 2024",
+      dates: "2025 – Present",
       bullets: [
         {
-          id: "maity-pipeline",
-          lead: "AI Video Pipeline",
-          text: "Built the <strong>asynchronous video-generation pipeline</strong> that produces personalized sales videos from generative models and delivers them to recipients.",
+          id: "maity-billing",
+          lead: "Billing",
+          text: "Built <strong>credit-based billing</strong> for an AI marketing-video studio: <strong>Stripe</strong> subscriptions, top-ups and coupons, per-operation pricing with <strong>idempotent</strong> requests, and refunds for failed jobs.",
         },
         {
-          id: "maity-crm",
-          lead: "CRM & Analytics",
-          text: "Integrated <strong>CRM webhooks</strong> to trigger campaigns and built engagement-analytics endpoints for sales teams.",
+          id: "maity-access",
+          lead: "Platform",
+          text: "Added per-user <strong>feature access control</strong>, an AI campaign planner and admin cost reporting across the Next.js app, Node.js/Express/MongoDB API and admin panel.",
         },
       ],
     },
@@ -254,8 +247,8 @@ const RESUME = {
   /* ---- Skills (groups; each preset picks which ones and in what order) ---- */
   skills: {
     "Languages": "TypeScript, JavaScript, Rust, Python, SQL",
-    "Backend & Architecture": "Node.js, NestJS, Express, RabbitMQ, DDD, SOLID, CQRS, Event Modeling, Multi-Tenancy, Saga, Inbox/Outbox, REST, WebSockets",
-    "Databases & Storage": "PostgreSQL, MongoDB (encryption), Redis, Multi-Schema Isolation",
+    "Backend & Architecture": "Node.js, NestJS, Express, Microservices, RabbitMQ, Inbox/Outbox, Multi-Tenancy, Stripe, REST, WebSockets, DDD, CQRS",
+    "Databases & Storage": "PostgreSQL, MongoDB, Redis, Schema-per-Tenant Isolation",
     "Frontend": "React, Next.js, TypeScript, Redux Toolkit, Tailwind CSS, list virtualization",
     "DevOps & Delivery": "Docker, Kubernetes (namespaces, Ingress, TLS, CronJobs), GitLab CI/CD, Linux, Acens Cloud (Spain)",
     "Testing & Quality": "TDD, Jest, unit and integration tests, SonarQube",
@@ -329,12 +322,5 @@ const RESUME = {
   ],
 
   /* ---- Certificates (show: false keeps it on file but off the CV) ---- */
-  certificates: [
-    {
-      name: "Google Cloud Skills Boost - Game 7053",
-      issuer: "Google Cloud",
-      date: "March 2026",
-      show: false,
-    },
-  ],
+  certificates: [],
 };
