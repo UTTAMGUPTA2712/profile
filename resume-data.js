@@ -287,7 +287,7 @@ const RESUME = {
       name: "Axon",
       tech: "Chrome MV3, Vision models",
       url: "https://axon-ai-assistant.vercel.app/",
-      text: "Free Chrome extension with <strong>100+ users</strong> on the Chrome Web Store: summarizes the current page, answers questions about it and fills forms from your profile. Bring-your-own API key.",
+      text: "Free Chrome extension on the Chrome Web Store: summarizes the current page, answers questions about it and fills forms from your profile. Bring-your-own API key.",
     },
     {
       id: "codemind",

@@ -135,7 +135,7 @@ Both were client engagements with full platform ownership — end-to-end deliver
 
 | Project | Description | Problem Addressed | Stack |
 |---|---|---|---|
-| **Axon** | Free Chrome extension, vision-to-action layer, 100+ users on the Chrome Web Store | Automates web workflows — form-filling and content scraping — by having GPT-4o Vision interpret the page directly rather than relying on brittle DOM selectors | GPT-4o Vision, Chrome Extension API |
+| **Axon** | Free Chrome extension on the Chrome Web Store, vision-to-action layer | Automates web workflows — form-filling and content scraping — by having GPT-4o Vision interpret the page directly rather than relying on brittle DOM selectors | GPT-4o Vision, Chrome Extension API |
 | **CodeMind** | Offline semantic search and AI chat over local codebases | Enables natural-language queries against a codebase without transmitting source code to the cloud | Tauri, Next.js, local LLMs |
 | **Local Lens** | Privacy-first OCR and object detection, fully offline | Vision inference (OCR, ResNet50 object detection) with no network calls; all processing runs on-device | Rust, ONNX Runtime, ResNet50 |
 | **Redis Lite** | Hobby: async key-value server speaking a subset of Redis RESP (GET/SET/DELETE/PING), with key expiry and file persistence | Learning exercise in protocol parsing and async Rust | Rust, Tokio, RESP |
