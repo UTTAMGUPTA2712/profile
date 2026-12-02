@@ -126,10 +126,10 @@ Two categories, both documented on the portfolio site but distinct in nature: pa
 
 | Project | Description | Problem Addressed | Stack | Live Link |
 |---|---|---|---|---|
-| **Buck** (part-time, 2025 – present) | Live-streaming platform for fitness creators | Stripe subscription billing via webhooks, tier-based access to classes and posts, live chat | Next.js, Socket.IO, Stripe | [buckstreaming.com](https://buckstreaming.com) |
-| **Maity** (part-time, 2025 – present) | AI studio for on-brand marketing videos and campaigns | Credit-based billing (Stripe subscriptions, top-ups, coupons, idempotent per-operation pricing, refunds), per-user feature access control, AI campaign planner, admin cost reporting | Next.js, Node.js/Express, MongoDB, Stripe | [maity.pro](https://maity.pro) |
+| **Buck** (via Root Node Studio, part-time, 2025 – present) | Live-streaming platform for fitness creators (US) | Three-person team; built the web features for live streaming and chat (Agora), creator profiles, coupons and ad revenue, with BullMQ jobs (mobile app and other web features by teammates) | Next.js, Agora, BullMQ, Stripe | [live.buckstreaming.com](https://live.buckstreaming.com) |
+| **Maity** (via Root Node Studio, part-time, 2025 – 2026) | AI studio for on-brand marketing videos and campaigns (Germany) | Three-person team; built the whole platform except the LLM pipelines and client handling (done by teammates): team workspaces, credit-based billing (Stripe subscriptions, top-ups, coupons, idempotent per-operation pricing, refunds), social video sharing via Outstand, PostHog analytics, engagement during long-running jobs, feature access control, campaign planner, admin cost reporting | Next.js, Node.js/Express, MongoDB, Stripe | [maity.pro](https://maity.pro) |
 
-Both were client engagements with full platform ownership — end-to-end delivery (architecture through deployment) rather than exploratory or portfolio-building work.
+Both were client engagements through Root Node Studio, delivered by a three-person team. On Maity I built the platform apart from the LLM pipelines; on Buck, the live-streaming, chat, creator-profile, coupon and ad-revenue features.
 
 ### 5.2 Personal Projects
 

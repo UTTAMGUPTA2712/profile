@@ -52,8 +52,7 @@ const RESUME = {
         "standard across 16 microservices.",
       bullets: {
         zenmonk: ["latency", "outbox", "tdd", "rbac", "migration", "subscription", "platform"],
-        buck: ["buck-stripe"],
-        maity: ["maity-billing"],
+        rootnode: ["buck-ownership", "maity-platform", "maity-billing"],
       },
       projects: ["axon"],
       projectsHeading: "Side Projects",
@@ -79,12 +78,11 @@ const RESUME = {
       summary:
         "Full-stack engineer with 3+ years turning business requirements into shipped software. I run event-modeling " +
         "sessions with stakeholders, then design and build the system end to end in TypeScript, Node.js and React. " +
-        "Part-time, I build client platforms (fitness live streaming with Stripe billing; an AI marketing-video studio), " +
+        "Part-time, through Root Node Studio, I built most of an AI marketing-video studio and the live-streaming features of a fitness platform, " +
         "and I build applied-AI tools on local and cloud LLMs.",
       bullets: {
         zenmonk: ["requirements", "migration", "subscription", "salon", "latency", "lead"],
-        buck: ["buck-ownership", "buck-stripe"],
-        maity: ["maity-billing", "maity-access"],
+        rootnode: ["buck-ownership", "maity-platform", "maity-billing", "maity-engagement"],
       },
       projects: ["axon", "bookshelf-tutor", "codemind"],
       projectsHeading: "Selected AI Projects",
@@ -205,42 +203,37 @@ const RESUME = {
       ],
     },
     {
-      id: "buck",
-      company: "Buck",
-      role: "Freelance Full-Stack Engineer (Part-time)",
+      id: "rootnode",
+      company: "Root Node Studio",
+      role: "Freelance Full-Stack Engineer (Part-time, contract)",
       location: "Remote",
-      url: "https://buckstreaming.com",
+      url: "https://www.rootnodestudio.com/work",
       dates: "2025 – Present",
       bullets: [
         {
           id: "buck-ownership",
-          lead: "End-to-End Delivery",
-          text: "Built and maintain a <strong>live-streaming platform for fitness creators</strong>: live classes, subscriber-only content and paid post unlocks.",
+          lead: "Buck (US)",
+          text: "On a <strong>live-streaming platform for fitness creators</strong>, built the web features for <strong>live streaming and chat on Agora</strong>, creator profiles, coupons and <strong>ad revenue</strong>, with <strong>BullMQ</strong> background jobs.",
         },
         {
-          id: "buck-stripe",
-          lead: "Billing & Access",
-          text: "Built a fitness live-streaming platform with <strong>Stripe</strong> subscription billing via <strong>webhooks</strong>, tier-based access and live chat on <strong>Socket.IO</strong>.",
+          id: "maity-platform",
+          lead: "Maity (Germany)",
+          text: "Built the <strong>AI marketing-video studio</strong> platform (<strong>Next.js</strong> app, <strong>Node.js/Express/MongoDB</strong> API, admin panel) around the team's AI generation pipelines: team workspaces, social video sharing via Outstand and <strong>PostHog</strong> analytics.",
         },
-      ],
-    },
-    {
-      id: "maity",
-      company: "Maity",
-      role: "Freelance Full-Stack Engineer (Part-time)",
-      location: "Remote",
-      url: "https://maity.pro",
-      dates: "2025 – Present",
-      bullets: [
         {
           id: "maity-billing",
-          lead: "Billing",
-          text: "Built <strong>credit-based billing</strong> for an AI marketing-video studio: <strong>Stripe</strong> subscriptions, top-ups and coupons, per-operation pricing with <strong>idempotent</strong> requests, and refunds for failed jobs.",
+          lead: "Maity Billing",
+          text: "Built <strong>credit-based billing</strong>: <strong>Stripe</strong> subscriptions, top-ups and coupons, per-operation pricing with <strong>idempotent</strong> requests, and refunds for failed jobs.",
         },
         {
           id: "maity-access",
-          lead: "Platform",
-          text: "Added per-user <strong>feature access control</strong>, an AI campaign planner and admin cost reporting across the Next.js app, Node.js/Express/MongoDB API and admin panel.",
+          lead: "Maity Platform",
+          text: "Added per-user <strong>feature access control</strong>, an AI campaign planner and admin cost reporting.",
+        },
+        {
+          id: "maity-engagement",
+          lead: "Maity Engagement",
+          text: "Designed the experience around <strong>long-running AI video jobs</strong> so users stay engaged while results render.",
         },
       ],
     },
@@ -249,13 +242,13 @@ const RESUME = {
   /* ---- Skills (groups; each preset picks which ones and in what order) ---- */
   skills: {
     "Languages": "TypeScript, JavaScript, Rust, Python, SQL",
-    "Backend & Architecture": "Node.js, NestJS, Express, Microservices, RabbitMQ, Inbox/Outbox, Multi-Tenancy, Stripe, REST, WebSockets, DDD, CQRS",
+    "Backend & Architecture": "Node.js, NestJS, Express, Microservices, RabbitMQ, BullMQ, Inbox/Outbox, Multi-Tenancy, Stripe, REST, WebSockets, DDD, CQRS",
     "Databases & Storage": "PostgreSQL, MongoDB, Redis, Schema-per-Tenant Isolation",
     "Frontend": "React, Next.js, TypeScript, Redux Toolkit, Tailwind CSS, list virtualization",
     "DevOps & Delivery": "Docker, Kubernetes (namespaces, Ingress, TLS, CronJobs), GitLab CI/CD, Linux, Acens Cloud (Spain)",
     "Testing & Quality": "TDD, Jest, unit and integration tests, SonarQube",
     "Systems (hobby, Rust)": "Tokio (async Rust), HTTP reverse proxying, RESP protocol",
-    "Integrations & Payments": "Stripe (subscriptions, webhooks), CRM integrations, Socket.IO, OpenFGA",
+    "Integrations & Payments": "Stripe (subscriptions, webhooks), Agora (live video), CRM integrations, Socket.IO, OpenFGA",
     "Applied AI": "LLM integration (OpenAI, Gemini, Ollama), vision models, Chrome extensions, Tauri desktop apps",
   },
 
